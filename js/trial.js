@@ -94,6 +94,9 @@ if (!TRIALS[requestedId]) {
   if (completed.includes(1)) {
     markCompleteButtonsAsDone();
   }
+  if (window.WitchSandbox && typeof window.WitchSandbox.warmup === 'function') {
+    window.WitchSandbox.warmup();
+  }
 } else if (id === 2) {
   // Trial II — The Potion Factory, a frontend build brief
   document.title = 'Trial II \u2014 The Potion Factory \u2014 WITCHCRAFT';
@@ -176,6 +179,7 @@ function setConsole(output, lines) {
 }
 
 function showValue(value) {
+  if (value === undefined) return 'null';
   try {
     return JSON.stringify(value);
   } catch (error) {
@@ -282,7 +286,7 @@ function runChallenge(challengeId, isSubmit) {
     code: code,
     fn: challenge.fn || null,
     tests: tests,
-    timeoutMs: 3000
+    timeoutMs: 5000
   })
     .then((result) => {
       const lines = [];
@@ -339,6 +343,65 @@ document.querySelectorAll('[data-run-challenge]').forEach((button) => {
 
 document.querySelectorAll('[data-submit-challenge]').forEach((button) => {
   button.addEventListener('click', () => runChallenge(button.dataset.submitChallenge, true));
+});
+
+// PHP-friendly indentation (Tab / Shift+Tab / Enter) in code editors
+document.querySelectorAll('.code-editor-area').forEach((textarea) => {
+  textarea.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const value = textarea.value;
+
+      if (!event.shiftKey && start === end) {
+        textarea.value = value.slice(0, start) + '    ' + value.slice(end);
+        textarea.selectionStart = textarea.selectionEnd = start + 4;
+        return;
+      }
+
+      const lineStart = value.lastIndexOf('\n', start - 1) + 1;
+      const lineEndIdx = value.indexOf('\n', end);
+      const blockEnd = lineEndIdx === -1 ? value.length : lineEndIdx;
+      const lines = value.slice(lineStart, blockEnd).split('\n');
+
+      let deltaStart = 0;
+      let deltaEnd = 0;
+      const updated = lines.map((line, index) => {
+        if (event.shiftKey) {
+          const match = line.match(/^ {1,4}|\t/);
+          if (!match) return line;
+          const cut = match[0].length;
+          if (index === 0) deltaStart = -Math.min(cut, Math.max(0, start - lineStart));
+          deltaEnd -= cut;
+          return line.slice(cut);
+        }
+        if (index === 0) deltaStart = 4;
+        deltaEnd += 4;
+        return '    ' + line;
+      });
+
+      textarea.value = value.slice(0, lineStart) + updated.join('\n') + value.slice(blockEnd);
+      textarea.selectionStart = Math.max(lineStart, start + deltaStart);
+      textarea.selectionEnd = Math.max(textarea.selectionStart, end + deltaEnd);
+    } else if (event.key === 'Enter') {
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      if (start !== end) return;
+      const value = textarea.value;
+      const lineStart = value.lastIndexOf('\n', start - 1) + 1;
+      const currentLine = value.slice(lineStart, start);
+      const indentMatch = currentLine.match(/^[ \t]*/);
+      let indent = indentMatch ? indentMatch[0] : '';
+      if (currentLine.trimEnd().endsWith('{')) {
+        indent += '    ';
+      }
+      if (!indent) return;
+      event.preventDefault();
+      textarea.value = value.slice(0, start) + '\n' + indent + value.slice(end);
+      textarea.selectionStart = textarea.selectionEnd = start + 1 + indent.length;
+    }
+  });
 });
 
 // Ingredients recovered on an earlier visit are restored on load

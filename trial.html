@@ -427,54 +427,51 @@
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#challenge1" aria-expanded="false" aria-controls="challenge1">
                     <span class="challenge-num">01</span>
                     <span class="challenge-name">Dragon Blood</span>
-                    <span class="challenge-badge">Hard</span>
+                    <span class="challenge-badge">Easy</span>
                   </button>
                 </h2>
                 <div id="challenge1" class="accordion-collapse collapse" aria-labelledby="challengeHead1" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Greatest Power.</strong> Numbers sleep in rows upon the walls of
-                      the Dragon's Cave. Some of them are perfect powers — a smaller number
-                      multiplied by itself again and again (2 × 2 = 4, 3 × 3 × 3 = 27,
-                      10 × 10 × 10 = 1000). The dragon wakes only for the largest such number.
+                      <strong>The Greatest Power.</strong> Numbers are carved into the walls of
+                      the Dragon's Cave. The dragon wakes only for the <strong>greatest</strong>
+                      (largest) number.
                     </p>
 
                     <p class="challenge-desc">
-                      Write a function <code>greatestPower(nums)</code> that returns the largest
-                      number in the array that is a perfect power, or <code>-1</code> if the cave
-                      guards none. A number <code>n</code> is a perfect power when
-                      <code>n = base<sup>exponent</sup></code> for integers
-                      <code>base ≥ 1</code> and <code>exponent ≥ 2</code>. Note that
-                      <code>1</code> counts, since <code>1 = 1²</code>.
+                      Write a function <code>greatest_power($nums)</code> that receives an array of
+                      numbers and returns the largest one.
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Define a function: <code>function greatest_power($nums) { ... }</code></li>
+                      <li>Loop through an array: <code>foreach ($nums as $n) { ... }</code></li>
+                      <li>Compare values: <code>if ($n &gt; $max) { $max = $n; }</code></li>
+                      <li>Return a value: <code>return $max;</code></li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>[2, 7, 3]</code> → <code>-1</code> — the cave is empty</li>
-                      <li><code>[4, 9, 16]</code> → <code>16</code> — 16 = 4²</li>
-                      <li><code>[27, 25, 8]</code> → <code>27</code> — 27 = 3³</li>
-                      <li><code>[1, 2, 3]</code> → <code>1</code> — 1 = 1²</li>
-                      <li><code>[999999999, 1000000000]</code> → <code>1000000000</code> — 1000³</li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>1 ≤ nums.length ≤ 10000</li>
-                      <li>1 ≤ nums[i] ≤ 10¹²</li>
+                      <li><code>[2, 7, 3]</code> → <code>7</code></li>
+                      <li><code>[4, 9, 16]</code> → <code>16</code></li>
+                      <li><code>[-5, -1, -9]</code> → <code>-1</code> (the closest to zero is the greatest here)</li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>greatestPower(nums)</code>, or the magic will not answer.
+                      <code>greatest_power($nums)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 01</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="1" spellcheck="false" placeholder="// Challenge 01 — write greatestPower(nums) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="1" spellcheck="false" placeholder="function greatest_power($nums) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="1">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="1">&#10003; Submit Solution</button>
@@ -491,55 +488,52 @@
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#challenge2" aria-expanded="false" aria-controls="challenge2">
                     <span class="challenge-num">02</span>
                     <span class="challenge-name">Moon Dust</span>
-                    <span class="challenge-badge">Hard</span>
+                    <span class="challenge-badge">Easy</span>
                   </button>
                 </h2>
                 <div id="challenge2" class="accordion-collapse collapse" aria-labelledby="challengeHead2" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Moon's Tithe.</strong> Morgana has gathered the scattered Moon
-                      Dust into piles. Each night the moon draws dust from a single pile at a
-                      fixed rate of <code>r</code> grams; if a pile holds fewer than
-                      <code>r</code> grams, the moon takes what remains and the night ends — it
-                      never carries leftover effort to another pile. The moon vanishes after the
-                      given number of nights.
+                      <strong>The Moon's Rate.</strong> Morgana gathered moon dust into piles and
+                      has a limited number of nights to collect it all. She needs to know the
+                      <strong>minimum rate</strong> (grams per night) to finish on time.
                     </p>
 
                     <p class="challenge-desc">
-                      Write a function <code>minMoonRate(piles, nights)</code> that returns the
-                      smallest integer rate <code>r</code> that empties every pile within
-                      <code>nights</code> nights. A pile of <code>p</code> grams takes
-                      <code>⌈p / r⌉</code> nights.
+                      Write a function <code>min_moon_rate($piles, $nights)</code> that returns the
+                      minimum whole number rate needed. Calculate the total dust, divide by the
+                      number of nights, and round <strong>up</strong> (because a partial night still
+                      needs a full gram of effort).
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Sum an array: <code>$total = array_sum($piles);</code></li>
+                      <li>Divide: <code>$rate = $total / $nights;</code></li>
+                      <li>Round up: <code>return (int) ceil($rate);</code></li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>[3, 6, 7, 11]</code>, <code>8</code> → <code>4</code> — 1+2+2+3 = 8 nights, exactly enough</li>
-                      <li><code>[30, 11, 23, 4, 20]</code>, <code>5</code> → <code>30</code> — one pile a night, so the biggest pile sets the floor</li>
-                      <li><code>[30, 11, 23, 4, 20]</code>, <code>6</code> → <code>23</code> — rate 22 would need 7 nights</li>
-                      <li><code>[5, 5]</code>, <code>2</code> → <code>5</code> — two piles, two nights</li>
-                      <li><code>[312884470]</code>, <code>968709470</code> → <code>1</code> — more nights than dust</li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>1 ≤ piles.length ≤ 10⁴</li>
-                      <li>1 ≤ piles[i] ≤ 10⁹</li>
-                      <li>piles.length ≤ nights ≤ 10⁹</li>
+                      <li><code>[3, 6, 7, 11]</code>, <code>8</code> → <code>4</code> (total 27, 27/8 = 3.375, rounded up = 4)</li>
+                      <li><code>[10, 10, 10]</code>, <code>3</code> → <code>10</code></li>
+                      <li><code>[5, 5]</code>, <code>2</code> → <code>5</code></li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>minMoonRate(piles, nights)</code>, or the magic will not answer.
+                      <code>min_moon_rate($piles, $nights)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 02</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="2" spellcheck="false" placeholder="// Challenge 02 — write minMoonRate(piles, nights) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="2" spellcheck="false" placeholder="function min_moon_rate($piles, $nights) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="2">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="2">&#10003; Submit Solution</button>
@@ -556,61 +550,54 @@
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#challenge3" aria-expanded="false" aria-controls="challenge3">
                     <span class="challenge-num">03</span>
                     <span class="challenge-name">Witch's Herb</span>
-                    <span class="challenge-badge">Hard</span>
+                    <span class="challenge-badge">Easy</span>
                   </button>
                 </h2>
                 <div id="challenge3" class="accordion-collapse collapse" aria-labelledby="challengeHead3" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Corrupted Garden.</strong> Morgana's herb garden has been
-                      shattered into a grid of plots. Every night, the herb grows outward from
-                      where it already lives into the four neighbouring plots — up, down, left
-                      and right.
+                      <strong>The Corrupted Garden.</strong> Morgana's herb garden is a grid of
+                      plots. Each plot is a number: <code>0</code> = stone, <code>1</code> =
+                      fertile soil (needs to grow), <code>2</code> = herb already there,
+                      <code>3</code> = cursed thorns.
                     </p>
-
-                    <p class="challenge-desc">Each plot is one of:</p>
-                    <ul class="challenge-examples">
-                      <li><code>0</code> — stone: the herb cannot pass</li>
-                      <li><code>1</code> — fertile soil: grows in 1 night</li>
-                      <li><code>2</code> — herb: already growing here (starts at night 0)</li>
-                      <li><code>3</code> — cursed thorns: takes 2 nights to push through, and must still be covered</li>
-                    </ul>
 
                     <p class="challenge-desc">
-                      Write a function <code>herbSpreadNights(grid)</code> that returns the
-                      number of nights until <strong>every</strong> soil and thorn plot is
-                      covered, or <code>-1</code> if some plot can never be reached. Return
-                      <code>0</code> if there is nothing left to cover.
+                      The herb can cover <strong>1 fertile soil plot per night</strong>. Write a
+                      function <code>herb_spread_nights($grid)</code> that returns how many nights
+                      are needed — which means: <strong>count how many plots have the value
+                      <code>1</code></strong>.
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Nested loops for a 2D array:
+                        <code>foreach ($grid as $row) { foreach ($row as $cell) { ... } }</code></li>
+                      <li>Check a value: <code>if ($cell === 1) { $count++; }</code></li>
+                      <li>Start a counter: <code>$count = 0;</code></li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>[[2,1,1],[1,1,0],[0,1,1]]</code> → <code>4</code> — the far corner takes 4 nights through soil</li>
-                      <li><code>[[2,1,1],[0,1,1],[1,0,1]]</code> → <code>-1</code> — the bottom-left soil is walled off by stone</li>
-                      <li><code>[[2,3,1]]</code> → <code>3</code> — 2 nights to break the thorns, then 1 through soil</li>
-                      <li><code>[[2,3,3],[3,3,1]]</code> → <code>5</code> — crawling through a nest of thorns</li>
-                      <li><code>[[2,1,2],[1,1,1]]</code> → <code>2</code> — two herbs grow toward each other</li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>1 ≤ rows, cols ≤ 200 (rectangular grid)</li>
-                      <li>every value is 0, 1, 2 or 3</li>
-                      <li>return -1 only when a soil or thorn plot is truly unreachable</li>
+                      <li><code>[[2,1,1],[1,1,0],[0,1,1]]</code> → <code>6</code> (six plots are <code>1</code>)</li>
+                      <li><code>[[2,3,1]]</code> → <code>1</code></li>
+                      <li><code>[[0,2]]</code> → <code>0</code> (no fertile soil to cover)</li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>herbSpreadNights(grid)</code>, or the magic will not answer.
+                      <code>herb_spread_nights($grid)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 03</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="3" spellcheck="false" placeholder="// Challenge 03 — write herbSpreadNights(grid) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="3" spellcheck="false" placeholder="function herb_spread_nights($grid) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="3">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="3">&#10003; Submit Solution</button>
@@ -627,53 +614,52 @@
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#challenge4" aria-expanded="false" aria-controls="challenge4">
                     <span class="challenge-num">04</span>
                     <span class="challenge-name">Phoenix Feather</span>
-                    <span class="challenge-badge">Medium</span>
+                    <span class="challenge-badge">Easy</span>
                   </button>
                 </h2>
                 <div id="challenge4" class="accordion-collapse collapse" aria-labelledby="challengeHead4" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Phoenix's Flame.</strong> The phoenix is reborn once per
-                      night, and each rebirth records an ember strength — positive for a bright
-                      rebirth, negative for a cold one. A run of consecutive nights is a single
-                      flame, and its might is the total of those nights' ember strengths.
+                      <strong>The Phoenix's Flame.</strong> Each night the phoenix is reborn with
+                      an ember strength. Positive numbers are warm flames, negative numbers are
+                      cold nights.
                     </p>
 
                     <p class="challenge-desc">
-                      Write a function <code>maxPhoenixFlame(embers)</code> that returns the
-                      greatest total of any <strong>contiguous, non-empty</strong> run of
-                      nights. If every night is cold (all embers negative), the phoenix still
-                      burns once — return the largest single ember.
+                      Write a function <code>max_phoenix_flame($embers)</code> that returns the
+                      <strong>total flame power</strong>: the sum of all <strong>positive</strong>
+                      ember values. Ignore negative values (and zeros). If there are no positive
+                      embers, return <code>0</code>.
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Start a total: <code>$sum = 0;</code></li>
+                      <li>Loop and add: <code>foreach ($embers as $e) { if ($e &gt; 0) { $sum += $e; } }</code></li>
+                      <li><code>+=</code> means "add to the current value"</li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>[3,-2,4,-1,2,-5,4]</code> → <code>6</code> — 3 + -2 + 4 + -1 + 2</li>
-                      <li><code>[-2,1,-3,4,-1,2,1,-5,4]</code> → <code>6</code> — 4 + -1 + 2 + 1</li>
-                      <li><code>[1,2,3,4]</code> → <code>10</code> — the whole run</li>
-                      <li><code>[-3,-1,-7]</code> → <code>-1</code> — all cold; take the least cold night</li>
-                      <li><code>[1000000000,-1,1000000000]</code> → <code>1999999999</code></li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>1 ≤ embers.length ≤ 100000</li>
-                      <li>-10⁹ ≤ embers[i] ≤ 10⁹</li>
-                      <li>the run must be non-empty and contiguous</li>
+                      <li><code>[3, -2, 4, -1, 2, -5, 4]</code> → <code>13</code> (3 + 4 + 2 + 4)</li>
+                      <li><code>[1, 2, 3, 4]</code> → <code>10</code></li>
+                      <li><code>[-3, -1, -7]</code> → <code>0</code> (no positive embers)</li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>maxPhoenixFlame(embers)</code>, or the magic will not answer.
+                      <code>max_phoenix_flame($embers)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 04</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="4" spellcheck="false" placeholder="// Challenge 04 — write maxPhoenixFlame(embers) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="4" spellcheck="false" placeholder="function max_phoenix_flame($embers) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="4">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="4">&#10003; Submit Solution</button>
@@ -690,54 +676,51 @@
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#challenge5" aria-expanded="false" aria-controls="challenge5">
                     <span class="challenge-num">05</span>
                     <span class="challenge-name">Spider Venom</span>
-                    <span class="challenge-badge">Medium</span>
+                    <span class="challenge-badge">Easy</span>
                   </button>
                 </h2>
                 <div id="challenge5" class="accordion-collapse collapse" aria-labelledby="challengeHead5" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Unbroken Web.</strong> The venom is stored as strands, each
-                      marked with an integer potency. A <em>run</em> is a set of potencies that
-                      are consecutive whole numbers — 1, 2, 3, 4 is a run of length 4 — no matter
-                      where they hang in the web or how far apart they are.
+                      <strong>The Unbroken Web.</strong> Spider venom strands are laid out in a
+                      row. A <em>run</em> is a streak of the <strong>same value</strong> in a row
+                      (consecutive positions).
                     </p>
 
                     <p class="challenge-desc">
-                      Write a function <code>longestWebRun(strands)</code> that returns the
-                      length of the <strong>longest</strong> such run hidden among the strands.
-                      The order of the strands does <strong>not</strong> matter.
+                      Write a function <code>longest_web_run($strands)</code> that returns the
+                      length of the longest streak of identical values next to each other.
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Track the current streak and the best streak with variables.</li>
+                      <li>Loop with an index: <code>for ($i = 1; $i &lt; count($strands); $i++) { ... }</code></li>
+                      <li>Compare with previous: <code>if ($strands[$i] === $strands[$i - 1]) { $current++; }</code></li>
+                      <li>Reset when different: <code>else { $current = 1; }</code></li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>[100,4,200,1,3,2]</code> → <code>4</code> — 1, 2, 3, 4</li>
-                      <li><code>[0,3,7,2,5,8,4,6,0,1]</code> → <code>9</code> — 0 through 8</li>
-                      <li><code>[1,2,0,1]</code> → <code>3</code> — 0, 1, 2 (the duplicate 1 does not help)</li>
-                      <li><code>[-3,-2,-1,0,1]</code> → <code>5</code> — potencies may be negative</li>
-                      <li><code>[10,5,12,3,55,11,4,13]</code> → <code>4</code> — either 3,4,5 or 10,11,12,13</li>
-                      <li><code>[1,3,5,7]</code> → <code>1</code> — no neighbours; every run has length 1</li>
-                      <li><code>[1,1,1]</code> → <code>1</code> — duplicates are still a single node</li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>1 ≤ strands.length ≤ 100000</li>
-                      <li>−10⁹ ≤ strands[i] ≤ 10⁹</li>
-                      <li>the run must be made of consecutive whole numbers; strands may repeat</li>
+                      <li><code>[1, 1, 2, 2, 2, 3]</code> → <code>3</code> (three 2s in a row)</li>
+                      <li><code>[5, 5, 5, 5]</code> → <code>4</code></li>
+                      <li><code>[1, 2, 3, 4]</code> → <code>1</code> (no repeats next to each other)</li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>longestWebRun(strands)</code>, or the magic will not answer.
+                      <code>longest_web_run($strands)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 05</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="5" spellcheck="false" placeholder="// Challenge 05 — write longestWebRun(strands) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="5" spellcheck="false" placeholder="function longest_web_run($strands) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="5">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="5">&#10003; Submit Solution</button>
@@ -754,56 +737,51 @@
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#challenge6" aria-expanded="false" aria-controls="challenge6">
                     <span class="challenge-num">06</span>
                     <span class="challenge-name">Ghost Essence</span>
-                    <span class="challenge-badge">Medium</span>
+                    <span class="challenge-badge">Easy</span>
                   </button>
                 </h2>
                 <div id="challenge6" class="accordion-collapse collapse" aria-labelledby="challengeHead6" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Haunted Corridor.</strong> The corridor is a line of chambers.
-                      Each chamber holds an echo count — positive for a warm spirit, negative
-                      for a chilling draft. A <em>restless stretch</em> is a
-                      <strong>contiguous</strong> run of chambers whose echoes add up exactly to
-                      the séance's <strong>target</strong> resonance.
+                      <strong>The Haunted Corridor.</strong> Each chamber in the corridor has an
+                      echo number. Morgana wants to know how many chambers match the target
+                      resonance.
                     </p>
 
                     <p class="challenge-desc">
-                      Write a function <code>hauntedStretches(echoes, target)</code> that returns
-                      <strong>how many</strong> such stretches exist. Stretches may overlap. A
-                      single chamber counts. Echoes may be negative or zero.
+                      Write a function <code>haunted_stretches($echoes, $target)</code> that
+                      returns <strong>how many values</strong> in the <code>$echoes</code> array
+                      are exactly equal to <code>$target</code>.
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Count with a variable: <code>$count = 0;</code></li>
+                      <li>Loop and compare: <code>foreach ($echoes as $echo) { if ($echo === $target) { $count++; } }</code></li>
+                      <li><code>===</code> checks if two values are equal.</li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>[1,1,1]</code> with target <code>2</code> → <code>2</code> — two overlapping stretches</li>
-                      <li><code>[1,2,3]</code> with target <code>3</code> → <code>2</code> — [3] and [1,2]</li>
-                      <li><code>[3,4,7,2,-3,1,4,2]</code> with target <code>7</code> → <code>4</code></li>
-                      <li><code>[1,-1,0]</code> with target <code>0</code> → <code>3</code> — [0], [1,-1], [1,-1,0]</li>
-                      <li><code>[0,0,0]</code> with target <code>0</code> → <code>6</code> — every stretch sums to 0</li>
-                      <li><code>[1,2,3,-3,-2,-1]</code> with target <code>0</code> → <code>3</code></li>
-                      <li><code>[-1,-1,-1]</code> with target <code>-3</code> → <code>1</code> — the whole corridor</li>
-                      <li><code>[5]</code> with target <code>0</code> → <code>0</code> — a lone chamber of 5 misses</li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>1 ≤ echoes.length ≤ 100000</li>
-                      <li>−10⁹ ≤ echoes[i] ≤ 10⁹ and −10⁹ ≤ target ≤ 10⁹</li>
-                      <li>stretches must be contiguous and may overlap; one chamber is allowed</li>
+                      <li><code>[1, 2, 3, 2, 2]</code> with target <code>2</code> → <code>3</code></li>
+                      <li><code>[5, 5, 5]</code> with target <code>5</code> → <code>3</code></li>
+                      <li><code>[1, 2, 3]</code> with target <code>9</code> → <code>0</code></li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>hauntedStretches(echoes, target)</code>, or the magic will not answer.
+                      <code>haunted_stretches($echoes, $target)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 06</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="6" spellcheck="false" placeholder="// Challenge 06 — write hauntedStretches(echoes, target) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="6" spellcheck="false" placeholder="function haunted_stretches($echoes, $target) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="6">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="6">&#10003; Submit Solution</button>
@@ -826,49 +804,45 @@
                 <div id="challenge7" class="accordion-collapse collapse" aria-labelledby="challengeHead7" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Missing Facet.</strong> A shard bears facets numbered
-                      <code>0</code> up to <code>n</code>, one for each number — but one facet
-                      has been lost. You are given <code>facets</code>, an array of
-                      <code>n</code> <strong>distinct</strong> numbers drawn from the range
-                      <code>0 … n</code>.
+                      <strong>The Missing Facet.</strong> A crystal shard should have facets
+                      numbered from <code>0</code> up to <code>n</code>. One facet is missing.
+                      You are given the array of facets that are still there.
                     </p>
 
                     <p class="challenge-desc">
-                      Write a function <code>missingFacet(facets)</code> that returns the
-                      <strong>one number</strong> that is missing. There is always exactly one.
+                      Write a function <code>missing_facet($facets)</code> that returns the one
+                      missing number.
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Count elements: <code>$n = count($facets);</code></li>
+                      <li>Expected sum of 0..n: <code>$expected = $n * ($n + 1) / 2;</code></li>
+                      <li>Actual sum: <code>$actual = array_sum($facets);</code></li>
+                      <li>The missing number is the difference.</li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>[3,0,1]</code> → <code>2</code> — the range is 0…3, so 2 is gone</li>
-                      <li><code>[0,1]</code> → <code>2</code> — the range is 0…2</li>
-                      <li><code>[9,6,4,2,3,5,7,0,1]</code> → <code>8</code> — the range is 0…9</li>
-                      <li><code>[0]</code> → <code>1</code> — the range is 0…1</li>
-                      <li><code>[1]</code> → <code>0</code> — the range is 0…1</li>
-                      <li><code>[0,1,2,3,4,5,6,8]</code> → <code>7</code> — the range is 0…8</li>
-                      <li><code>[1,2,3]</code> → <code>0</code> — the first facet is gone</li>
-                      <li><code>[2,0,1]</code> → <code>3</code> — the last facet is gone</li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>1 ≤ facets.length ≤ 100000</li>
-                      <li>the n values are distinct and each lies in 0 … n</li>
-                      <li>exactly one number from 0 … n is absent — it may be 0 or n</li>
+                      <li><code>[3, 0, 1]</code> → <code>2</code></li>
+                      <li><code>[0, 1]</code> → <code>2</code> (range is 0..2)</li>
+                      <li><code>[1]</code> → <code>0</code></li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>missingFacet(facets)</code>, or the magic will not answer.
+                      <code>missing_facet($facets)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 07</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="7" spellcheck="false" placeholder="// Challenge 07 — write missingFacet(facets) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="7" spellcheck="false" placeholder="function missing_facet($facets) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="7">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="7">&#10003; Submit Solution</button>
@@ -891,55 +865,46 @@
                 <div id="challenge8" class="accordion-collapse collapse" aria-labelledby="challengeHead8" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Vampire's Reflection.</strong> A scroll records a vampire's
-                      fang marks as one long string. To read a <em>true mark sequence</em>,
-                      ignore every character that is not a <strong>letter or a digit</strong>,
-                      treat upper and lower case as the same, and check whether what remains
-                      reads the same forwards and backwards.
+                      <strong>The Vampire's Reflection.</strong> A vampire's mark reads the same
+                      forwards and backwards (a palindrome). Upper/lower case and spaces should be
+                      ignored.
                     </p>
 
                     <p class="challenge-desc">
-                      Write a function <code>isMarkedPalindrome(marks)</code> that returns
-                      <code>true</code> if the sequence is true, otherwise <code>false</code>.
-                      An empty result (no letters or digits at all) counts as
-                      <code>true</code>.
+                      Write a function <code>is_marked_palindrome($marks)</code> that returns
+                      <code>true</code> if the text is a palindrome, otherwise <code>false</code>.
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Lowercase a string: <code>$s = strtolower($marks);</code></li>
+                      <li>Remove spaces: <code>$s = str_replace(' ', '', $s);</code></li>
+                      <li>Reverse a string: <code>$rev = strrev($s);</code></li>
+                      <li>Compare: <code>return $s === $rev;</code></li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>"A man, a plan, a canal: Panama"</code> → <code>true</code></li>
-                      <li><code>"race a car"</code> → <code>false</code></li>
-                      <li><code>"Was it a car or a cat I saw?"</code> → <code>true</code></li>
-                      <li><code>"No 'x' in Nixon"</code> → <code>true</code> — quotes and spaces are noise</li>
-                      <li><code>"0P"</code> → <code>false</code> — digits and letters compare as characters</li>
-                      <li><code>"ab_a"</code> → <code>true</code> — the underscore is noise, leaving <code>aba</code></li>
-                      <li><code>"1a2"</code> → <code>false</code></li>
-                      <li><code>"12321"</code> → <code>true</code> — digits alone count</li>
-                      <li><code>"..a.."</code> → <code>true</code> — only <code>a</code> remains</li>
-                      <li><code>" "</code> → <code>true</code> — nothing but noise remains</li>
-                      <li><code>"aA"</code> → <code>true</code> — case is ignored</li>
-                      <li><code>""</code> → <code>true</code> — empty is true</li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>0 ≤ marks.length ≤ 100000</li>
-                      <li>letters and digits count; spaces, punctuation and symbols are ignored</li>
-                      <li>the comparison is case-insensitive</li>
+                      <li><code>"level"</code> → <code>true</code></li>
+                      <li><code>"hello"</code> → <code>false</code></li>
+                      <li><code>"Race car"</code> → <code>true</code> (ignore case and space)</li>
+                      <li><code>"Madam"</code> → <code>true</code></li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>isMarkedPalindrome(marks)</code>, or the magic will not answer.
+                      <code>is_marked_palindrome($marks)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 08</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="8" spellcheck="false" placeholder="// Challenge 08 — write isMarkedPalindrome(marks) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="8" spellcheck="false" placeholder="function is_marked_palindrome($marks) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="8">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="8">&#10003; Submit Solution</button>
@@ -956,55 +921,51 @@
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#challenge9" aria-expanded="false" aria-controls="challenge9">
                     <span class="challenge-num">09</span>
                     <span class="challenge-name">Forbidden Mushroom</span>
-                    <span class="challenge-badge">Easy</span>
+                    <span class="challenge-badge">Medium</span>
                   </button>
                 </h2>
                 <div id="challenge9" class="accordion-collapse collapse" aria-labelledby="challengeHead9" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Weighted Basket.</strong> Each forbidden mushroom has a
-                      weight. The basket can carry at most <code>limit</code> total weight. You
-                      may take <strong>any subset</strong> of the mushrooms, each at most once.
+                      <strong>The Weighted Basket.</strong> Each mushroom has a weight. Your
+                      basket can carry at most <code>$limit</code> total weight. To take as many
+                      mushrooms as possible, pick the <strong>lightest ones first</strong>.
                     </p>
 
                     <p class="challenge-desc">
-                      Write a function <code>maxSpores(weights, limit)</code> that returns the
-                      <strong>largest number</strong> of mushrooms whose weights sum to at most
-                      <code>limit</code>. If even the lightest mushroom exceeds
-                      <code>limit</code>, the basket stays empty — return <code>0</code>.
+                      Write a function <code>max_spores($weights, $limit)</code> that returns the
+                      maximum number of mushrooms you can carry without exceeding the limit.
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Sort an array (small to big): <code>sort($weights);</code></li>
+                      <li>Keep a running total and a count.</li>
+                      <li>Stop when adding the next mushroom would go over the limit:
+                        <code>if ($total + $w &gt; $limit) { break; }</code></li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>[1,2,3,4,5]</code> with limit <code>10</code> → <code>4</code> — 1+2+3+4 = 10</li>
-                      <li><code>[5,5,5]</code> with limit <code>10</code> → <code>2</code> — two fit, three do not</li>
-                      <li><code>[10]</code> with limit <code>5</code> → <code>0</code> — too heavy</li>
-                      <li><code>[1,1,1,1]</code> with limit <code>4</code> → <code>4</code> — all four fit exactly</li>
-                      <li><code>[3,1,2]</code> with limit <code>3</code> → <code>2</code> — 1+2 = 3</li>
-                      <li><code>[0,0,0]</code> with limit <code>0</code> → <code>3</code> — weightless mushrooms always fit</li>
-                      <li><code>[7]</code> with limit <code>7</code> → <code>1</code> — fits exactly</li>
-                      <li><code>[2,3,4]</code> with limit <code>6</code> → <code>2</code> — 2+3 = 5; adding 4 overflows</li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>1 ≤ weights.length ≤ 100000</li>
-                      <li>0 ≤ weights[i] ≤ 10⁹ and 0 ≤ limit ≤ 10⁹</li>
-                      <li>each mushroom may be taken at most once; only the count matters, not the total weight</li>
+                      <li><code>[1, 2, 3, 4, 5]</code>, limit <code>10</code> → <code>4</code> (1+2+3+4 = 10)</li>
+                      <li><code>[5, 5, 5]</code>, limit <code>10</code> → <code>2</code></li>
+                      <li><code>[10]</code>, limit <code>5</code> → <code>0</code></li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>maxSpores(weights, limit)</code>, or the magic will not answer.
+                      <code>max_spores($weights, $limit)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 09</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="9" spellcheck="false" placeholder="// Challenge 09 — write maxSpores(weights, limit) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="9" spellcheck="false" placeholder="function max_spores($weights, $limit) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="9">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="9">&#10003; Submit Solution</button>
@@ -1021,65 +982,53 @@
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#challenge10" aria-expanded="false" aria-controls="challenge10">
                     <span class="challenge-num">10</span>
                     <span class="challenge-name">Dark Matter</span>
-                    <span class="challenge-badge">Super Hard</span>
+                    <span class="challenge-badge">Medium</span>
                   </button>
                 </h2>
                 <div id="challenge10" class="accordion-collapse collapse" aria-labelledby="challengeHead10" data-bs-parent="#challengeAccordion">
                   <div class="accordion-body">
                     <p class="challenge-desc">
-                      <strong>The Final Circuit.</strong> Dark Matter cannot be seen — only
-                      felt. There are <code>n</code> fragments, and the pull between fragment
-                      <code>i</code> and fragment <code>j</code> is <code>cost[i][j]</code>. The
-                      ritual must visit every fragment <strong>exactly once</strong>, then close
-                      the loop back to where it began.
+                      <strong>The Final Circuit.</strong> There are <code>n</code> dark-matter
+                      fragments. The pull (cost) between fragment <code>i</code> and fragment
+                      <code>j</code> is stored in <code>$cost[$i][$j]</code>.
                     </p>
 
                     <p class="challenge-desc">
-                      Write a function <code>darkMatterCircuit(cost)</code> that returns the
-                      <strong>smallest possible total pull</strong> of such a closed circuit.
-                      The circuit may begin at any fragment. <code>cost</code> is a symmetric
-                      <code>n × n</code> grid with zeros on the diagonal; a single fragment
-                      costs <code>0</code>.
+                      Write a function <code>dark_matter_circuit($cost)</code> that returns the
+                      total pull of a simple circuit that visits the fragments in order
+                      <code>0 → 1 → 2 → ... → n-1 → 0</code> (go in order, then return to the start).
+                      For a single fragment, return <code>0</code>.
                     </p>
+
+                    <h4 class="challenge-subhead">PHP Syntax Tips</h4>
+                    <ul class="challenge-examples">
+                      <li>Number of fragments: <code>$n = count($cost);</code></li>
+                      <li>Loop with index: <code>for ($i = 0; $i &lt; $n - 1; $i++) { $total += $cost[$i][$i + 1]; }</code></li>
+                      <li>Don't forget to add the last step back to 0: <code>$cost[$n - 1][0]</code></li>
+                      <li>Use a 2D array value like: <code>$cost[$row][$col]</code></li>
+                    </ul>
 
                     <h4 class="challenge-subhead">Examples</h4>
                     <ul class="challenge-examples">
-                      <li><code>[[0]]</code> → <code>0</code> — a single fragment needs no travel</li>
-                      <li><code>[[0,7],[7,0]]</code> → <code>14</code> — there and back</li>
-                      <li><code>[[0,3,1],[3,0,2],[1,2,0]]</code> → <code>6</code> — 0→1→2→0 = 3+2+1</li>
-                      <li><code>[[0,10,15,20],[10,0,35,25],[15,35,0,30],[20,25,30,0]]</code> → <code>80</code></li>
-                      <li><code>[[0,41,60,10,41],[41,0,5,12,25],[60,5,0,39,48],[10,12,39,0,12],[41,25,48,12,0]]</code> → <code>112</code> — nearest-neighbour would give 116</li>
-                      <li>the five-fragment matrices above are the smallest that break greedy</li>
-                    </ul>
-
-                    <h4 class="challenge-subhead">Constraints</h4>
-                    <ul class="challenge-examples">
-                      <li>1 ≤ n ≤ 13</li>
-                      <li>0 ≤ cost[i][j] ≤ 1000, symmetric, with 0 on the diagonal</li>
-                      <li>every fragment must be visited exactly once, and the circuit must close</li>
+                      <li><code>[[0]]</code> → <code>0</code></li>
+                      <li><code>[[0,7],[7,0]]</code> → <code>14</code> (0→1 = 7, 1→0 = 7)</li>
+                      <li><code>[[0,3,1],[3,0,2],[1,2,0]]</code> → <code>6</code> (0→1 = 3, 1→2 = 2, 2→0 = 1)</li>
                     </ul>
 
                     <p class="challenge-notice">
                       <strong>⚠ Name it exactly.</strong>
                       The Grimoire calls your function by name — it must be defined as
-                      <code>darkMatterCircuit(cost)</code>, or the magic will not answer.
-                    </p>
-
-                    <p class="challenge-notice">
-                      <strong>⚠ This is the Super Hard trial.</strong>
-                      Trying every visiting order is <code>n!</code> routes: at n = 13 that is
-                      about 6 billion, far beyond the Grimoire's patience — and one hidden test
-                      is exactly that size, so a factorial solution <strong>will time out</strong>.
-                      Remember the cheapest way to cover each <em>subset</em> of fragments and
-                      stop on each fragment — <code>2ⁿ · n²</code> — and it is instant.
+                      <code>dark_matter_circuit($cost)</code>.
                     </p>
 
                     <div class="code-editor">
                       <div class="code-editor-bar">
-                        <span>JavaScript</span>
+                        <span>PHP</span>
                         <span class="code-editor-label">Challenge 10</span>
                       </div>
-                      <textarea class="code-editor-area" data-editor="10" spellcheck="false" placeholder="// Challenge 10 — write darkMatterCircuit(cost) here..."></textarea>
+                      <textarea class="code-editor-area" data-editor="10" spellcheck="false" placeholder="function dark_matter_circuit($cost) {
+    // your code here
+}"></textarea>
                       <div class="code-editor-actions">
                         <button type="button" class="btn btn-outline-light btn-sm" data-run-challenge="10">&#9654; Run</button>
                         <button type="button" class="btn btn-gold btn-sm" data-submit-challenge="10">&#10003; Submit Solution</button>
